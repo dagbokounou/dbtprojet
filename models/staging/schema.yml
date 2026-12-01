@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_type_pret
+    description: "Types de prêt nettoyés et dédoublonnés"
+    columns:
+      - name: cd_type_pret
+        description: "Code du type de prêt"
+        data_tests: [unique, not_null]
+      - name: lb_type_pret
+        description: "Libellé du type de prêt"
+        data_tests: [not_null]
+
+  - name: stg_statut_pret
+    description: "Statuts de prêt nettoyés et dédoublonnés"
+    columns:
+      - name: cd_statut_pret
+        description: "Code du statut de prêt"
+        data_tests: [unique, not_null]
+
+  - name: stg_periodicite_remboursement
+    description: "Périodicités de remboursement nettoyées et dédoublonnées"
+    columns:
+      - name: cd_periodicite_remboursement
+        description: "Code de la périodicité"
+        data_tests: [unique, not_null]
+
+  - name: stg_mode_remboursement
+    description: "Modes de remboursement nettoyés et dédoublonnés"
+    columns:
+      - name: cd_mode_remboursement
+        description: "Code du mode de remboursement"
+        data_tests: [unique, not_null]
+
+  - name: stg_type_emprunteur
+    description: "Types d'emprunteur nettoyés et dédoublonnés"
+    columns:
+      - name: cd_type_emprunteur
+        description: "Code du type d'emprunteur"
+        data_tests: [unique, not_null]
+
+  - name: stg_statut_emprunteur
+    description: "Statuts d'emprunteur nettoyés et dédoublonnés"
+    columns:
+      - name: cd_statut_emprunteur
+        description: "Code du statut d'emprunteur"
+        data_tests: [unique, not_null]
+
+  - name: stg_emprunteur
+    description: "Emprunteurs nettoyés (valeurs vides converties en NULL, dates typées)"
+    columns:
+      - name: id_emprunteur
+        description: "Identifiant de l'emprunteur"
+        data_tests: [unique, not_null]
+      - name: lb_civilite_emprunteur
+        description: "Civilité (M. ou Mme), NULL si non renseignée"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['M.', 'Mme']
+      - name: dt_naissance_emprunteur
+        description: "Date de naissance"
+        data_tests: [not_null]
+      - name: cd_postal_emprunteur
+        description: "Code postal (5 chiffres), NULL si non renseigné"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: stg_pret
+    description: "Prêts nettoyés (5 formats de date, montants au format français) et dédoublonnés"
+    columns:
+      - name: id_pret
+        description: "Identifiant du prêt"
+        data_tests: [unique, not_null]
+      - name: dt_pret
+        description: "Date du prêt"
+        data_tests: [not_null]
+      - name: mt_pret
+        description: "Montant du prêt en euros"
+        data_tests: [not_null]
+
+  - name: stg_remboursement
+    description: "Remboursements nettoyés"
+    columns:
+      - name: id_remboursement
+        description: "Identifiant du remboursement"
+        data_tests: [unique, not_null]
+      - name: id_pret
+        description: "Prêt remboursé"
+        data_tests: [not_null]

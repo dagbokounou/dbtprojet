@@ -1,0 +1,6 @@
+seeds:
+  - name: ref_departement
+    config:
+      column_types:
+        cd_departement: varchar(3)
+        cd_region: varchar(2)

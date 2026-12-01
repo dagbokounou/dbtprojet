@@ -1,0 +1,24 @@
+name: 'ipret'
+version: '1.0.0'
+profile: 'ipret'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  ipret:
+    staging:
+      +schema: BRONZE
+      +materialized: view
+    silver:
+      +schema: SILVER
+      +materialized: table
+    gold:
+      +schema: GOLD
+      +materialized: table
+seeds:
+  ipret:
+    +schema: RAW

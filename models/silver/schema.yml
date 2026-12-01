@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: dim_emprunteur
+    description: "Dimension emprunteur historisée (SCD2) à partir du snapshot snap_emprunteur"
+    columns:
+      - name: id_dim_emprunteur
+        description: "Clé technique de la version de l'emprunteur"
+        data_tests: [unique, not_null]
+      - name: is_current_version
+        description: "1 = version actuelle, 0 = ancienne version"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+  - name: fact_pret
+    description: "Fait prêt : un prêt par ligne, relié à ses dimensions"
+    columns:
+      - name: id_pret
+        description: "Identifiant du prêt"
+        data_tests: [unique, not_null]
+      - name: id_dim_emprunteur
+        description: "Emprunteur du prêt"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_emprunteur')
+                field: id_dim_emprunteur
+      - name: id_dim_type_pret
+        description: "Type de prêt"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_type_pret')
+                field: id_dim_type_pret
+      - name: id_dim_calendar
+        description: "Date du prêt (AAAAMMJJ)"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_calendar')
+                field: id_dim_calendar
+
+  - name: fact_remboursement
+    description: "Fait remboursement : un remboursement par ligne, rattaché à un prêt valide"
+    columns:
+      - name: id_remboursement
+        description: "Identifiant du remboursement"
+        data_tests: [unique, not_null]
+      - name: id_pret
+        description: "Prêt remboursé"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fact_pret')
+                field: id_pret
